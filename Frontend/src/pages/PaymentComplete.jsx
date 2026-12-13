@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isLoggedIn } from '../api/userAPI'
-import { placeOrder } from '../api/orderAPI'
+import { placeOrder } from '../api/orderApi'
 import { Link, useNavigate } from 'react-router-dom'
 import { clearcart } from '../components/Reducer/cartActions'
 
