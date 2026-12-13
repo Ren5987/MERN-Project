@@ -1,5 +1,6 @@
 // const API = `http://localhost:5000/api/product`
-const API = `${import.meta.env.VITE_API_URL}/api/product`
+import { API as BASE_API } from "../constants";
+const API = `${BASE_API}/product`;
 
 
 export const getAllProducts = () => {

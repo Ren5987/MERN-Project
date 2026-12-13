@@ -1,5 +1,6 @@
 // const API = `http://localhost:5000/api/category`
-const API = `${import.meta.env.VITE_API_URL}/api/category`
+import { API as BASE_API } from "../constants";
+const API = `${BASE_API}/category`;
 
 export const getAllCategories = () => {
     return fetch(`${API}/getallcategories`)
