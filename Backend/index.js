@@ -1,6 +1,7 @@
 const express = require('express')
 require('dotenv').config()
-require('./src/database/connection')
+// require('./src/database/connection')
+const connectDB = require('./src/database/connection');
 
 const morgan = require('morgan')
 // cross origin resource sharing
@@ -48,9 +49,27 @@ app.use((err, req, res, next) => {
     });
 });
 
-app.listen(port, () => {
-    console.log(`✅ APP STARTED SUCCESSFULLY AT ${port}`);
-    // console.log('📋 Available routes:');
-    // console.log('  POST /api/payment/processpayment');
-    // console.log('  GET  /api/payment/getstripekey');
-})
+// app.listen(port, () => {
+//     console.log(`✅ APP STARTED SUCCESSFULLY AT ${port}`);
+//     // console.log('📋 Available routes:');
+//     // console.log('  POST /api/payment/processpayment');
+//     // console.log('  GET  /api/payment/getstripekey');
+// })
+
+const startServer = async () => {
+    try {
+        // Wait until MongoDB connects
+        await connectDB();
+
+        // Start Express only after successful connection
+        app.listen(port, () => {
+            console.log(`✅ APP STARTED SUCCESSFULLY AT ${port}`);
+        });
+
+    } catch (error) {
+        console.error("❌ SERVER STARTUP FAILED:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();

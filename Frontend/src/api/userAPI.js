@@ -1,4 +1,5 @@
-const API = `http://localhost:5000/api/user`
+// const API = `http://localhost:5000/api/user`
+const API = `${import.meta.env.VITE_API_URL}/api/user`
 
 export const register = (username, email, password) => {
     let user = { username, email, password }
