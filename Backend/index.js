@@ -18,8 +18,26 @@ const app = express();
 app.use(express.json());
 
 app.use(morgan('dev'))
-// app.use(cors())
-app.use(cors({ origin: process.env.FRONTEND_URL }))
+// app.use(cors()) for the localhost only
+// for the real deployment
+const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    "https://udiibaba.com",
+    "https://www.udiibaba.com",
+    "https://mern-project-by-rajesh.netlify.app",
+    "http://localhost:5173",
+    "http://localhost:3000"
+];
+
+app.use(cors({
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    }
+}));
 
 const port = process.env.PORT || 5000
 
